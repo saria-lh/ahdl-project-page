@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AHDL: Aerial Heterogeneous Digital Link Simulator</title>
+  <meta name="description" content="AHDL - Web-based drone-to-drone radio channel simulation using Sionna-RT ray tracing.">
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+
+  <style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+    .publication-title {
+      font-family: 'Noto Sans', sans-serif;
+      font-weight: 700;
+    }
+    .publication-authors {
+      font-size: 1.1rem;
+    }
+    .publication-authors a {
+      color: hsl(204, 86%, 53%);
+    }
+    .publication-venue {
+      color: #555;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+    .link-block a {
+      margin: 0 0.25rem;
+    }
+    .hero-body {
+      padding-bottom: 2rem;
+    }
+    .teaser .hero-body {
+      padding-top: 0;
+      padding-bottom: 3rem;
+    }
+    .results-carousel .item {
+      text-align: center;
+    }
+    .results-carousel img {
+      max-height: 480px;
+      margin: 0 auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    .content video {
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .image-gallery img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .image-gallery img:hover {
+      transform: scale(1.02);
+    }
+    .image-caption {
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+    @media (max-width: 768px) {
+      .image-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+    .abstract-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      text-align: justify;
+    }
+    .coming-soon {
+      color: #999;
+      font-style: italic;
+    }
+    footer {
+      padding: 2rem 0;
+      background-color: #f5f5f5;
+    }
+    footer a {
+      color: hsl(204, 86%, 53%);
+    }
+    section.section {
+      padding: 2.5rem 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            AHDL: Aerial Heterogeneous Digital Link Simulator
+          </h1>
+          <div class="is-size-5 publication-authors">
+            <!-- Add author names here -->
+          </div>
+          <div class="publication-venue">
+            <span class="coming-soon">Paper coming soon!</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Paper link -->
+              <span class="link-block">
+                <a class="button is-normal is-rounded is-dark" disabled style="pointer-events: none; opacity: 0.5;">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>Paper (Coming Soon!)</span>
+                </a>
+              </span>
+              <!-- Code link -->
+              <span class="link-block">
+                <a href="https://github.com/saria-lh/AHDL" class="button is-normal is-rounded is-dark" target="_blank">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="content has-text-centered">
+        <video id="teaser" autoplay muted loop playsinline controls width="100%">
+          <source src="media/ahdl-1.mp4" type="video/mp4">
+        </video>
+        <p class="subtitle has-text-centered" style="margin-top: 0.75rem; color: #666;">
+          Interactive drone placement, motion path configuration, and real-time ray-traced channel simulation.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content abstract-text">
+          <p>
+            We present <strong>AHDL</strong>, a web-based digital twin simulator for modeling
+            radio wave propagation between unmanned aerial vehicles (UAVs). The system integrates
+            <strong>Sionna-RT</strong> ray tracing with interactive 3D scene visualization, enabling
+            researchers to configure drone positions, define motion paths (linear and circular),
+            select real-world 3D environments, and compute the <strong>channel impulse response (CIR)</strong>
+            with magnitude and phase components.
+          </p>
+          <p>
+            Built on a microservices architecture with a Next.js frontend, FastAPI backends, and
+            Redis-backed job queuing, the simulator provides an accessible interface for
+            air-to-air (A2A) channel modeling without requiring local GPU resources or manual
+            scripting of simulation parameters.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section" style="background-color: #fafafa;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Gallery</h2>
+    <div class="image-gallery">
+      <div>
+        <img src="media/Screenshot 2026-03-08 043644.png" alt="3D perspective view with drones and linear motion path">
+        <p class="image-caption">3D perspective view: building scene with drones and linear motion path</p>
+      </div>
+      <div>
+        <img src="media/Screenshot 2026-03-08 043803.png" alt="Closer 3D view with circular drone paths">
+        <p class="image-caption">Circular drone motion paths around a building</p>
+      </div>
+      <div>
+        <img src="media/Screenshot 2026-03-08 043813.png" alt="2D top-down view of circular drone orbits">
+        <p class="image-caption">2D top-down view showing circular orbit configurations</p>
+      </div>
+      <div>
+        <img src="media/Screenshot 2026-03-08 043926.png" alt="3D view with single drone circular path">
+        <p class="image-caption">Single drone with circular motion path in 3D scene</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Features</h2>
+    <div class="columns is-multiline" style="margin-top: 1rem;">
+      <div class="column is-4">
+        <div class="box" style="height: 100%;">
+          <h4 class="title is-5"><i class="fas fa-cube" style="color: hsl(204, 86%, 53%);"></i>&ensp;3D Scene Selection</h4>
+          <p>Load real-world 3D building models. Place and reposition drones interactively in the scene.</p>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="box" style="height: 100%;">
+          <h4 class="title is-5"><i class="fas fa-route" style="color: hsl(204, 86%, 53%);"></i>&ensp;Motion Paths</h4>
+          <p>Configure linear or circular drone trajectories with customizable speed, radius, and altitude.</p>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="box" style="height: 100%;">
+          <h4 class="title is-5"><i class="fas fa-broadcast-tower" style="color: hsl(204, 86%, 53%);"></i>&ensp;Ray-Traced CIR</h4>
+          <p>Compute channel impulse response using Sionna-RT with configurable radio and antenna parameters.</p>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="box" style="height: 100%;">
+          <h4 class="title is-5"><i class="fas fa-tasks" style="color: hsl(204, 86%, 53%);"></i>&ensp;Job Queue</h4>
+          <p>Redis-backed simulation queue with real-time progress monitoring and result visualization.</p>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="box" style="height: 100%;">
+          <h4 class="title is-5"><i class="fas fa-exchange-alt" style="color: hsl(204, 86%, 53%);"></i>&ensp;2D/3D Toggle</h4>
+          <p>Switch between 3D perspective and 2D top-down views for drone placement and path visualization.</p>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="box" style="height: 100%;">
+          <h4 class="title is-5"><i class="fas fa-docker" style="color: hsl(204, 86%, 53%);"></i>&ensp;Containerized</h4>
+          <p>Full Docker/Podman support. Single <code>make run</code> to launch all services.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        This page template is adapted from
+        <a href="https://nerfies.github.io/" target="_blank">Nerfies</a>.
+        Source code licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
